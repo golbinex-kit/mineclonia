@@ -544,7 +544,8 @@ mcl_enchanting.register_enchantment("unbreaking", {
 	description = S("Increases item durability."),
 	on_enchant = function(itemstack, level)
 		local name = itemstack:get_name()
-		if not core.registered_tools[name].tool_capabilities then
+		local tools = core.registered_tools[name]
+		if not tools or not tools.tool_capabilities then
 			return
 		end
 
